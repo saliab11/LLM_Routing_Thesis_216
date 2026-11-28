@@ -124,7 +124,7 @@ The **2,028-observation full-network sensitivity analysis** assumes score 1 for 
 
 The power-outage scenario was removed from the test set after repeated evaluation attempts failed to complete. It was also removed from the demonstration bank for the final release. Each of the 39 tests has 38 eligible demonstrations under leave-one-out selection. The ordered MiniLM examples stayed the same. For random selection, each test retained its archived scenario seed and seeded ordering. The excluded example was removed from that ordering before taking the first one, two, or three remaining candidates.
 
-Qwen3 30B generated new responses for the **14 changed main prompts** and **two changed prompts in each of seven random one-shot repeats**. The 649 main responses with identical prompts were carried over. The replacements were generated in a later batch. The archived functions and the final 216 reviewed reference labels were then used to rebuild the tables. The reference demonstrations predate the final reviewed labels. Earlier evaluation snapshots, including the 186-observation result tables, are kept separately in the [original experiment repository](https://github.com/saliab11/LLM_Routing_Thesis).
+Qwen3 30B generated new responses for the **14 changed main prompts** and **two changed prompts in each of seven random one-shot repeats**. The 649 main responses with identical prompts were carried over. The replacements were generated in a later batch. The archived functions and the final 216 reviewed reference labels were then used to rebuild the tables. 
 
 ## Contributions
 
