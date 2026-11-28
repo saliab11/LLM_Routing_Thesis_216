@@ -1,37 +1,126 @@
 # Routing evaluation with Qwen
 
-This repository contains the final evaluation for the bachelor’s thesis *An Evaluation of Intelligent Routing Systems Supported by LLMs*. The primary evaluation covers **216 reviewed scenario–edge observations across 39 scenarios**. It compares 17 configurations of Qwen3 30B and Qwen3.5 397B with a no-change baseline that assigns score 1 to every edge.
+## Contents
 
-## Recalculate the tables
+1. [Introduction](#introduction)
+2. [What has already been run](#what-has-already-been-run)
+3. [Repository map](#repository-map)
+4. [Setup](#setup)
+5. [Reproduce the results](#reproduce-the-results)
+6. [Testing and verification](#testing-and-verification)
+7. [How to read the metrics](#how-to-read-the-metrics)
+8. [Experimental scope and limitations](#experimental-scope-and-limitations)
+9. [Contributions](#contributions)
 
-Run both commands from the repository root with Python 3.10 or later. They use the standard library and saved predictions. They do not start an LLM client or execute generated Python functions.
+## Introduction
+
+This repository accompanies the bachelor’s thesis *An Evaluation of Intelligent Routing Systems Supported by LLMs*. It evaluates whether Qwen can turn a natural-language incident description into an `event_impact` function that assigns a severity score to an edge in a routing graph. The evaluation measures the accuracy and validity of those edge scores against reference annotations. It uses a single graph with **52 scored route edges** and does not measure real-world navigation safety.
+
+The primary evaluation uses **216 reviewed scenario–edge observations across 39 incident scenarios**. It compares **17 Qwen configurations** with a no-change baseline, which assigns score 1 to every observation. The two evaluated models are `qwen3-30b-a3b-instruct-2507` and `qwen3.5-397b-a17b`. The main comparisons cover zero-shot and MiniLM cosine 1-, 2-, and 3-shot prompting for both models, plus random 1-, 2-, and 3-shot prompting for Qwen3 30B across base seeds **42, 200, and 2000**.
+
+## What has already been run
+
+**Qwen inference and scoring-function execution have already been completed.** This repository ships the saved edge predictions used in the thesis. The two Python entry points below reproduce the published evaluation tables locally from those predictions and the final reference. They need **no KISSKI account, API key, network access, or third-party Python packages** once the repository has been downloaded.
+
+The experimental workflow had three steps:
+
+1. **Generate.** Qwen received an incident description, routing context, and any selected demonstrations, then returned Python code for an `event_impact` function.
+2. **Score edges.** The archived generated functions were evaluated on the original routing graph. The main prediction export contains **34,476 records**, covering 17 configurations × 39 scenarios × 52 edges. An empty score represents a recorded failure.
+3. **Evaluate.** The scripts in this repository join the saved predictions with the reference labels by **scenario ID and edge ID**. They then calculate the aggregate, subgroup, baseline, and reproducibility tables.
+
+The release also includes predictions from **35 fresh generation repeats**, evaluated against the 216-label reference. There are seven repeats each for Qwen3 30B zero-shot, MiniLM cosine 1-, 2-, and 3-shot, and random 1-shot with base seed 42. In the random repeat experiment, the chosen demonstrations are held fixed. This measures variation across fresh generations under that setup. The three-seed main comparison measures variation across different random demonstration selections.
+
+## Repository map
+
+### Evaluation and verification code
+
+| File | Purpose |
+| --- | --- |
+| [`evaluate_results.py`](evaluate_results.py) | Main offline evaluation. Recalculates the 17 configurations and baseline in both reference scopes, the matched-valid-row MAE table, incident breakdowns, and MiniLM versus random comparisons. |
+| [`evaluate_repeats.py`](evaluate_repeats.py) | Recalculates the five settings’ original and fresh-repeat metrics on the 216 labels. Reports agreement with the original, means and sample standard deviations over the seven fresh repeats, and a separate rate-limit recovery comparison. |
+| [`metrics.py`](metrics.py) | Shared numerical and classification formulas. Also implements the descriptive mean and sample standard deviation calculations. |
+| [`data_io.py`](data_io.py) | Loads the frozen reference, graph and predictions. Checks scenario and edge coverage, score bounds, run IDs, and duplicate prediction keys before evaluation. |
+| [`.gitignore`](.gitignore) and [`.gitattributes`](.gitattributes) | Keep local output and credentials outside version control and normalize text line endings so CSVs can be compared byte for byte. |
+
+### Frozen input and provenance files
+
+| File | Contents |
+| --- | --- |
+| [`data/ground_truth_216.json`](data/ground_truth_216.json) | The final 216 reviewed labels. The original 186 annotations are retained, along with 30 additions drafted with AI assistance and reviewed by the thesis author. |
+| [`data/runs.csv`](data/runs.csv) | Run IDs, model identifiers, demonstration counts, selection methods, and random base seeds for the 17 configurations. Baseline row 0 is calculated by the evaluation script. |
+| [`data/main_predictions.csv.gz`](data/main_predictions.csv.gz) | All 34,476 saved main-run predictions, keyed by run, scenario and edge. The scripts read the compressed CSV directly. |
+| [`data/repeat_predictions.csv.gz`](data/repeat_predictions.csv.gz) | The 7,560 saved repeat records, covering 35 fresh repeats × 216 explicit reference observations. |
+| [`data/rate_limit_recovery.csv`](data/rate_limit_recovery.csv) | The 26 later predictions for four missing scenarios in one cosine 1-shot repeat. The repeat script checks that they replace exactly the missing observations in the separate recovery comparison. |
+| [`data/generation_artifacts.zip`](data/generation_artifacts.zip) | The original routing graph, generation benchmark, configuration, demonstration bank, MiniLM rankings, frozen selection plans, and generated scoring functions. The `function_manifest.csv` inside the ZIP indexes the main, repeat, and recovery functions. The offline scripts read the graph from the ZIP and leave the archived functions untouched. |
+
+### Published results
+
+| File | Contents |
+| --- | --- |
+| [`results/main_216.csv`](results/main_216.csv) | All main configurations and the baseline for both reference scopes. Filter `variant=primary_explicit_216` for the primary thesis table. |
+| [`results/matched_mae.csv`](results/matched_mae.csv) | MAE on the observations that every configuration scored within a scope. This table supports direct comparisons with the baseline on the same rows. |
+| [`results/minilm_vs_random_216.csv`](results/minilm_vs_random_216.csv) | MiniLM performance versus the three random seeds at each matched Qwen3 30B shot count. Includes the random mean and sample standard deviation. |
+| [`results/repeat_summary_216.csv`](results/repeat_summary_216.csv) | Per-setting original result, fresh-repeat mean and sample standard deviation, valid counts, score agreement, and the separately labeled recovery result. |
+
+## Setup
+
+Use **Python 3.10 or later** and Git, with access to this private repository. The offline scripts use the Python standard library. There is no dependency installation or API configuration step.
+
+~~~sh
+git clone https://github.com/saliab11/LLM_Routing_Thesis_216.git
+cd LLM_Routing_Thesis_216
+python --version
+~~~
+
+If your system uses `python3` or the Windows `py -3` launcher, substitute it for `python` in the commands below. A Download ZIP export works too: extract it and run the Python commands from the folder containing this README.
+
+## Reproduce the results
+
+Run both scripts from the repository root:
 
 ~~~sh
 python evaluate_results.py
 python evaluate_repeats.py
 ~~~
 
-- [evaluate_results.py](evaluate_results.py) produces the main tables, category and scenario breakdowns, matched-row MAE, and MiniLM versus random selection comparisons.
-- [evaluate_repeats.py](evaluate_repeats.py) compares seven fresh Qwen3 30B generations per setting to their original run. The settings are zero-shot, MiniLM cosine 1–3 shot, and random 1-shot with base seed 42.
-- [results/](results/) contains verified final CSVs for reading and citation. Both scripts write fresh copies and additional detail to the ignored `build/` directory by default.
+The scripts read from `data/` and write to `build/` by default. Both accept `--output` if you want another folder, for example `python evaluate_results.py --output local_results`. The committed files under `results/` stay intact when using the default output.
 
-The retained 186 original annotations are part of the 216-label reference. The additional 30 were drafted with AI assistance and reviewed by the thesis author. The saved predictions and final labels are the inputs for reproducing the published tables. Earlier result tables are kept separately in the [experiment repository](https://github.com/saliab11/LLM_Routing_Thesis).
+The main script also writes `category_metrics.csv`, `localized_vs_distributed_metrics.csv`, and `distributed_scenario_metrics.csv`. The repeat script also writes `repeat_metrics_216.csv`, which contains individual repeats, their jointly valid score-agreement denominators, and validity counts. The original run is repeat 0. The summaries use repeats 1–7. An `analysis` value of `as_run` preserves the original execution outcome. `infrastructure_recovery` reports the four later retries as a separate analysis.
 
-## Inputs and generation provenance
+## Testing and verification
 
-- [data/ground_truth_216.json](data/ground_truth_216.json) defines the final reference. [data/runs.csv](data/runs.csv) maps run IDs to models, shot counts, selection methods, and base seeds.
-- The compressed prediction CSVs hold one row per scenario–edge prediction. An empty prediction records a failure. The main table contains **34,476 rows**. The fresh-repeat table contains **7,560 rows** on the explicit reference. The quota-recovery CSV holds only the 26 later predictions for four missing scenarios.
-- [data/generation_artifacts.zip](data/generation_artifacts.zip) preserves the exact graph, benchmark inputs, demonstration bank, rankings, frozen selection plans, and generated functions. Its `function_manifest.csv` indexes the main and repeat functions, including the separate recovery files.
-- Online generation was already split into [evaluate_lm.py](https://github.com/saliab11/LLM_Routing_Thesis/blob/1f136cf450e46c0cb56a04cc097f2051c928c5c6/scripts/evaluate_lm.py) for zero-shot and [evaluate_lm_selection.py](https://github.com/saliab11/LLM_Routing_Thesis/blob/1f136cf450e46c0cb56a04cc097f2051c928c5c6/scripts/evaluate_lm_selection.py) for MiniLM and random few-shot. These links identify the archived implementation. Fresh generation requires a KISSKI key and can produce different scores.
+To **test the released evaluation**, run `evaluate_results.py` and `evaluate_repeats.py`. They validate their input coverage and regenerate the published tables. From a Git checkout, compare the four generated files with the committed versions. Each command should exit with code 0:
 
-The 39 evaluated targets exclude `power_outage_blood_storage` after repeated incomplete execution attempts. The scenario remained in the frozen 40-incident demonstration bank, with the target excluded from its own candidate pool. The frozen demonstrations predate the final evaluation annotations.
+~~~sh
+git diff --no-index --exit-code results/main_216.csv build/main_216.csv
+git diff --no-index --exit-code results/matched_mae.csv build/matched_mae.csv
+git diff --no-index --exit-code results/minilm_vs_random_216.csv build/minilm_vs_random_216.csv
+git diff --no-index --exit-code results/repeat_summary_216.csv build/repeat_summary_216.csv
+~~~
 
-## Reading the results
+The release was checked by running both entry points from a clean export and comparing all four published CSVs byte for byte. The audit of the main experiment also replayed the archived rules and reproduced all **3,162 original annotated prediction records**, including failure statuses. The final scripts use the saved score export rather than repeating that rule execution.
 
-- **Primary:** 216 explicitly labeled observations. Qwen3.5 397B cosine 1-shot had MAE **1.26852** versus **4.01389** for the no-change baseline, with both scored on all 216 observations.
-- **Full-network sensitivity:** 2,028 observations, with score 1 assumed for 1,812 unannotated pairs. On the same 2,026 valid rows across configurations, no change had MAE **0.42300** versus **0.42695** for the best Qwen run. Use the matched-row result for that comparison.
-- Numerical metrics use valid predictions and report the number of failures. In the main binary convention an invalid score is treated as no positive prediction. The valid-only convention is also exported. Affected scores are 2–10 and impassable scores are 10. Rates are fractions in the CSVs.
-- Random-selection means and sample SDs describe three demonstration seeds. Fresh-repeat means and sample SDs describe seven generations per setting and exclude the original. The four-scenario rate-limit recovery is a separate sensitivity result. Its inputs match the original prompt setup, and the requests occurred later.
+For reference, the **original online experiment** used [`scripts/evaluate_lm.py` for zero-shot](https://github.com/saliab11/LLM_Routing_Thesis/blob/1f136cf450e46c0cb56a04cc097f2051c928c5c6/scripts/evaluate_lm.py) and [`scripts/evaluate_lm_selection.py` for MiniLM and random few-shot](https://github.com/saliab11/LLM_Routing_Thesis/blob/1f136cf450e46c0cb56a04cc097f2051c928c5c6/scripts/evaluate_lm_selection.py). Those links point to the archived implementation in the separate experiment repository, which may require separate access. Generating fresh functions requires KISSKI and can yield different predictions. The two offline entry points in this repository are sufficient to reproduce the published metrics.
+
+## How to read the metrics
+
+| Term | Meaning |
+| --- | --- |
+| Severity | Score 1 means unaffected, scores 2–9 mean affected and traversable, and score 10 means completely impassable. |
+| MAE and RMSE | Error in the predicted severity score on valid predictions. Lower is better. RMSE gives more weight to larger errors. |
+| Accuracy within ±1 and exact match | Fraction of valid scores within one point of the reference or exactly equal to it, respectively. |
+| Affected classification | Treats scores 2–10 as positive. Impassable classification uses score 10 alone as positive. |
+| Prediction validity | Valid predictions divided by all observations. Failed predictions remain visible in the counts. The main classification convention treats a failure as no positive prediction. The `_valid_only_` columns report classification over valid rows. |
+| Undefined rates | An empty metric cell means its denominator is zero. For example, the no-change baseline’s precision is undefined because it makes no positive calls. Rates are fractions in CSVs. |
+| Mean and sample standard deviation | The selection summary uses the three base seeds. The repeat summary uses the seven fresh runs for each fixed setting and shows the original separately. |
+
+## Experimental scope and limitations
+
+Use the **216 explicit annotations as the primary evaluation**. Qwen3.5 397B with one MiniLM-selected demonstration achieved MAE **1.26852** versus **4.01389** for no change, with both scored on all 216 observations.
+
+The **2,028-observation full-network sensitivity analysis** assumes score 1 for the 1,812 unannotated scenario–edge pairs. On the same **2,026 valid rows** across configurations, the no-change baseline had MAE **0.42300** and the best Qwen run had MAE **0.42695**. The assumed labels and matched comparison should accompany any reporting of this result. Category tables include the observation counts because annotated coverage varies by category.
+
+The power-outage scenario was excluded as an evaluated target following incomplete execution attempts. It remained eligible in the frozen demonstration bank. Each few-shot selection excludes its own target incident. The demonstrations predate the final reviewed labels. Earlier evaluation snapshots, including the 186-observation result tables, are kept separately in the [original experiment repository](https://github.com/saliab11/LLM_Routing_Thesis).
 
 ## Contributions
 
