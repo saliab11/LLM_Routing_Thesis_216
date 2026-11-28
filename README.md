@@ -20,7 +20,7 @@ The primary evaluation uses **216 reviewed scenario–edge observations across 3
 
 ## What has already been run
 
-**Qwen inference and scoring-function execution have already been completed.** This repository ships the saved edge predictions used in the thesis. The two Python entry points below reproduce the published evaluation tables locally from those predictions and the final reference. They need **no KISSKI account, API key, network access, or third-party Python packages** once the repository has been downloaded.
+**Qwen inference and scoring-function execution have already been completed.** This repository ships the saved edge predictions used in the thesis, including the targeted regeneration after removing the power-outage demonstration. The two Python entry points below reproduce the published evaluation tables locally from those predictions and the final reference. They need **no KISSKI account, API key, network access, or third-party Python packages** once the repository has been downloaded.
 
 The experimental workflow had three steps:
 
@@ -51,7 +51,7 @@ The release also includes predictions from **35 fresh generation repeats**, eval
 | [`data/main_predictions.csv.gz`](data/main_predictions.csv.gz) | All 34,476 saved main-run predictions, keyed by run, scenario and edge. The scripts read the compressed CSV directly. |
 | [`data/repeat_predictions.csv.gz`](data/repeat_predictions.csv.gz) | The 7,560 saved repeat records, covering 35 fresh repeats × 216 explicit reference observations. |
 | [`data/rate_limit_recovery.csv`](data/rate_limit_recovery.csv) | The 26 later predictions for four missing scenarios in one cosine 1-shot repeat. The repeat script checks that they replace exactly the missing observations in the separate recovery comparison. |
-| [`data/generation_artifacts.zip`](data/generation_artifacts.zip) | The original routing graph, generation benchmark, configuration, demonstration bank, MiniLM rankings, frozen selection plans, and generated scoring functions. The `function_manifest.csv` inside the ZIP indexes the main, repeat, and recovery functions. The offline scripts read the graph from the ZIP and leave the archived functions untouched. |
+| [`data/generation_artifacts.zip`](data/generation_artifacts.zip) | The routing graph and generation configuration, the reduced benchmark and demonstration bank, the MiniLM rankings, the revised selection plans, and the saved scoring functions. The internal `function_manifest.csv` indexes the main, repeat, and recovery functions. The internal `replacement_manifest.csv` identifies all 28 replacement generations and records their demonstration IDs and scenario seeds. The offline scripts read the graph from the ZIP. |
 
 ### Published results
 
@@ -64,7 +64,7 @@ The release also includes predictions from **35 fresh generation repeats**, eval
 
 ## Setup
 
-Use **Python 3.10 or later** and Git, with access to this private repository. The offline scripts use the Python standard library. There is no dependency installation or API configuration step.
+Use **Python 3.10 or later** and Git, or download the public repository as a ZIP. The offline scripts use the Python standard library. There is no dependency installation or API configuration step.
 
 ~~~sh
 git clone https://github.com/saliab11/LLM_Routing_Thesis_216.git
@@ -98,7 +98,7 @@ git diff --no-index --exit-code results/minilm_vs_random_216.csv build/minilm_vs
 git diff --no-index --exit-code results/repeat_summary_216.csv build/repeat_summary_216.csv
 ~~~
 
-The release was checked by running both entry points from a clean export and comparing all four published CSVs byte for byte. The audit of the main experiment also replayed the archived rules and reproduced all **3,162 original annotated prediction records**, including failure statuses. The final scripts use the saved score export rather than repeating that rule execution.
+The release was checked by running both entry points from a clean export and comparing all four published CSVs byte for byte. The audit of the original main experiment replayed its archived functions and reproduced all **3,162 original annotated prediction records**, including failure statuses. For the revised experiment, the replacement functions were replayed against the evaluator reports before their scores were incorporated. The release scripts calculate metrics from the saved edge scores.
 
 For reference, the **original online experiment** used [`scripts/evaluate_lm.py` for zero-shot](https://github.com/saliab11/LLM_Routing_Thesis/blob/1f136cf450e46c0cb56a04cc097f2051c928c5c6/scripts/evaluate_lm.py) and [`scripts/evaluate_lm_selection.py` for MiniLM and random few-shot](https://github.com/saliab11/LLM_Routing_Thesis/blob/1f136cf450e46c0cb56a04cc097f2051c928c5c6/scripts/evaluate_lm_selection.py). Those links point to the archived implementation in the separate experiment repository, which may require separate access. Generating fresh functions requires KISSKI and can yield different predictions. The two offline entry points in this repository are sufficient to reproduce the published metrics.
 
@@ -120,7 +120,9 @@ Use the **216 explicit annotations as the primary evaluation**. Qwen3.5 397B wit
 
 The **2,028-observation full-network sensitivity analysis** assumes score 1 for the 1,812 unannotated scenario–edge pairs. On the same **2,026 valid rows** across configurations, the no-change baseline had MAE **0.42300** and the best Qwen run had MAE **0.42695**. The assumed labels and matched comparison should accompany any reporting of this result. Category tables include the observation counts because annotated coverage varies by category.
 
-The power-outage scenario was excluded as an evaluated target following incomplete execution attempts. It remained eligible in the frozen demonstration bank. Each few-shot selection excludes its own target incident. The demonstrations predate the final reviewed labels. Earlier evaluation snapshots, including the 186-observation result tables, are kept separately in the [original experiment repository](https://github.com/saliab11/LLM_Routing_Thesis).
+The power-outage scenario was removed from the test set after repeated evaluation attempts failed to complete. It was also removed from the demonstration bank for the final release. Each of the 39 tests has 38 eligible demonstrations under leave-one-out selection. The ordered MiniLM examples stayed the same. For random selection, each test retained its archived scenario seed and seeded ordering. The excluded example was removed from that ordering before taking the first one, two, or three remaining candidates.
+
+Qwen3 30B generated new responses for the **14 changed main prompts** and **two changed prompts in each of seven random one-shot repeats**. The 649 main responses with identical prompts were carried over. The replacements were generated in a later batch. The archived functions and the final 216 reviewed reference labels were then used to rebuild the tables. The reference demonstrations predate the final reviewed labels. Earlier evaluation snapshots, including the 186-observation result tables, are kept separately in the [original experiment repository](https://github.com/saliab11/LLM_Routing_Thesis).
 
 ## Contributions
 
