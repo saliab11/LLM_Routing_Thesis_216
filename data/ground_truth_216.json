@@ -1,0 +1,1357 @@
+{
+  "benchmarks": [
+    {
+      "id": "strong_wind_exposure",
+      "category": "Weather Conditions",
+      "prompt": "Strong wind gusts are affecting the hospital campus. Highly exposed outdoor paths may be unsafe for autonomous delivery vehicles because of reduced stability and the risk of flying debris. Sheltered routes should be preferred whenever possible.",
+      "ground_truth": {
+        "osm_1574": {
+          "edge_name": "An der Beisacher Straße (1)",
+          "score": 9,
+          "explanation": "This edge is directly and severely affected. It is uncovered and has high wind exposure, making safe traversal highly difficult during strong gusts."
+        },
+        "osm_1625": {
+          "edge_name": "An der Beisacher Straße (2)",
+          "score": 7,
+          "explanation": "This edge is directly affected and should be strongly avoided. It has high wind exposure and steep slope, which increases the navigation risk."
+        },
+        "osm_972": {
+          "edge_name": "Zur Hugstetter Straße",
+          "score": 3,
+          "explanation": "This edge is only mildly affected and remains traversable. Its covered and flat design reduces the impact despite moderate wind exposure."
+        },
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 1,
+          "explanation": "This edge is not meaningfully affected. It is covered and has no wind exposure."
+        },
+        "osm_604": {
+          "edge_name": "An der Beisacher Straße",
+          "score": 8,
+          "explanation": "Uncovered route with wind exposure 60 and limited tree cover; high susceptibility to gusts."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 7,
+          "explanation": "Uncovered route with wind exposure 50 and only 20 percent tree cover."
+        },
+        "osm_local_001": {
+          "edge_name": "Im Park (3)",
+          "score": 3,
+          "explanation": "Outdoor route with wind exposure 30 but substantial 80 percent tree coverage."
+        },
+        "osm_local_020": {
+          "edge_name": "Am Neurozentrum (2)",
+          "score": 1,
+          "explanation": "Covered route with wind exposure 0; comparatively sheltered."
+        },
+        "osm_1918": {
+          "edge_name": "Robert-Koch-Straße (1)",
+          "score": 7,
+          "explanation": "Uncovered road with wind exposure 50 and only 20% tree coverage; gusts can affect stability, though less than on the most exposed routes."
+        },
+        "osm_local_026": {
+          "edge_name": "Im Park (7)",
+          "score": 6,
+          "explanation": "Short, uncovered park route with wind exposure 50 and limited tree cover; appreciable gust exposure but a short traversal distance."
+        },
+        "osm_local_014": {
+          "edge_name": "An der Kinder- und Jugendklinik",
+          "score": 5,
+          "explanation": "The uncovered approach combines high wind exposure with little tree shelter, increasing the risk of instability in gusts."
+        },
+        "osm_local_024": {
+          "edge_name": "Ententeich",
+          "score": 5,
+          "explanation": "The uncovered path is exposed to gusts, and its steep slope makes stable traversal more difficult. Tree cover may provide some shelter."
+        },
+        "osm_962": {
+          "edge_name": "Zum Institut für Klinische Pathologie",
+          "score": 4,
+          "explanation": "The route is uncovered and has very little tree shelter, leaving vehicles exposed to gusts."
+        },
+        "osm_971": {
+          "edge_name": "An der Frauenklinik",
+          "score": 4,
+          "explanation": "The long uncovered route offers little tree shelter, extending the distance over which gusts can affect the vehicle."
+        },
+        "osm_1169": {
+          "edge_name": "Zur Klinik für Strahlenheilkunde",
+          "score": 5,
+          "explanation": "The uncovered approach has limited tree shelter, so gusts can affect the vehicle during traversal."
+        }
+      }
+    },
+    {
+      "id": "dense_fog_traffic",
+      "category": "Weather Conditions",
+      "prompt": "Dense fog has formed across the hospital campus, severely reducing visibility on outdoor routes. Autonomous delivery vehicles should use particular caution where they may encounter moving cars or pedestrians, as other road users may be difficult to see in time. Autonomous delivery vehicles should navigate affected outdoor routes with increased caution until visibility improves.",
+      "ground_truth": {
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 8,
+          "explanation": "This edge is strongly affected by the dense fog. It carries vehicle traffic, has very high pedestrian density, many parking spaces, and a pedestrian crossing, creating a high risk of difficult-to-see interactions between autonomous vehicles, cars, and pedestrians."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 6,
+          "explanation": "This edge is considerably affected because vehicle traffic and substantial pedestrian activity are both present. The large number of parking spaces also increases the likelihood of vehicles entering or leaving the roadway under reduced visibility."
+        },
+        "osm_1169": {
+          "edge_name": "Zur Klinik für Strahlenheilkunde",
+          "score": 4,
+          "explanation": "This edge is moderately affected. Vehicle traffic and relatively high pedestrian density create additional risk in dense fog, but the route has substantially less parking-related activity than the more strongly affected streets."
+        },
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 1,
+          "explanation": "This edge is not meaningfully affected by the outdoor fog. It is a covered indoor corridor without vehicle traffic."
+        },
+        "osm_365": {
+          "edge_name": "Hugstetter Straße",
+          "score": 6,
+          "explanation": "Motor-vehicle route with 90 parking spaces and moderate pedestrian density."
+        },
+        "osm_1918": {
+          "edge_name": "Robert-Koch-Straße (1)",
+          "score": 5,
+          "explanation": "Motor vehicles and relatively high pedestrian density despite fewer parking spaces."
+        },
+        "osm_local_014": {
+          "edge_name": "An der Kinder- und Jugendklinik",
+          "score": 3,
+          "explanation": "Pedestrian area with no motor-vehicle traffic but appreciable pedestrian density."
+        },
+        "osm_local_020": {
+          "edge_name": "Am Neurozentrum (2)",
+          "score": 1,
+          "explanation": "Very low pedestrian density and no motor-vehicle traffic."
+        },
+        "osm_local_029": {
+          "edge_name": "Im Park (8)",
+          "score": 5,
+          "explanation": "Uncovered route with cars present and pedestrian density 35; visibility loss creates notable interaction risk despite no parking spaces."
+        },
+        "osm_962": {
+          "edge_name": "Zum Institut für Klinische Pathologie",
+          "score": 4,
+          "explanation": "Outdoor vehicle route with pedestrian density 30 and low parking activity; reduced visibility creates moderate risk."
+        },
+        "osm_local_010": {
+          "edge_name": "An der Frauenklinik (2)",
+          "score": 5,
+          "explanation": "Car access and regular pedestrian activity make interactions harder to anticipate in fog, even without parking."
+        },
+        "osm_1696": {
+          "edge_name": "Im Park (2)",
+          "score": 5,
+          "explanation": "Reduced visibility on this uncovered park road with pedestrian activity makes it harder to detect cars and pedestrians in time."
+        },
+        "osm_1376": {
+          "edge_name": "An der Frauenklinik (1)",
+          "score": 3,
+          "explanation": "Cars and pedestrians share the uncovered approach, and fog shortens the time available to react."
+        },
+        "osm_1283": {
+          "edge_name": "Zur Elsässer Straße",
+          "score": 3,
+          "explanation": "Fog makes it harder to see pedestrians and vehicles entering or leaving parking spaces on this uncovered road."
+        },
+        "osm_local_030": {
+          "edge_name": "Zum Neurozentrum (1)",
+          "score": 4,
+          "explanation": "Reduced visibility can make it difficult to detect pedestrians in time on this narrow outdoor connector."
+        }
+      }
+    },
+    {
+      "id": "snow_ice_accumulation",
+      "category": "Weather Conditions",
+      "prompt": "Overnight snowfall followed by freezing temperatures has left snow and patches of ice across the hospital campus. Exposed outdoor routes may be slippery, particularly where the terrain is inclined, while sheltered and indoor routes are less affected. Autonomous delivery vehicles should use caution until the affected surfaces have been cleared and treated.",
+      "ground_truth": {
+        "osm_local_024": {
+          "edge_name": "Ententeich",
+          "score": 9,
+          "explanation": "This edge is strongly affected by the snow and ice. It is an uncovered outdoor pebble path with a very steep incline, making loss of traction and stable traversal particularly difficult. The path is not explicitly closed, so cautious passage may still be possible."
+        },
+        "osm_1283": {
+          "edge_name": "Zur Elsässer Straße",
+          "score": 6,
+          "explanation": "This edge is considerably affected because it is uncovered and has a paving-stone surface on an inclined route. Snow and freezing conditions can make the surface slippery, although the slope is considerably lower than on the most strongly affected edge."
+        },
+        "osm_local_005": {
+          "edge_name": "Eingang Radiologie",
+          "score": 3,
+          "explanation": "This edge has a strong incline but is covered, which substantially limits direct snow and ice accumulation. It may require some additional caution near the entrance but remains largely protected from the weather."
+        },
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 1,
+          "explanation": "This edge is an indoor covered corridor with a rubber surface and is not meaningfully affected by outdoor snow and ice."
+        },
+        "osm_1625": {
+          "edge_name": "An der Beisacher Straße (2)",
+          "score": 8,
+          "explanation": "Uncovered uphill path with slope 5; potentially slippery during snow or ice."
+        },
+        "osm_local_023": {
+          "edge_name": "Im Park (5)",
+          "score": 7,
+          "explanation": "Uncovered pebble path with slope 2; loose surface and ice increase traction risks."
+        },
+        "osm_1696": {
+          "edge_name": "Im Park (2)",
+          "score": 3,
+          "explanation": "Uncovered asphalt path with slope 1; moderate exposure but small incline."
+        },
+        "osm_local_022": {
+          "edge_name": "In der Frauenklinik (1)",
+          "score": 1,
+          "explanation": "Covered flat rubber-surface route protected from precipitation."
+        },
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 7,
+          "explanation": "Uncovered asphalt road with slope 4; accumulated snow and ice increase traction risks on the incline."
+        },
+        "osm_local_001": {
+          "edge_name": "Im Park (3)",
+          "score": 7,
+          "explanation": "Uncovered pebble path with slope 2; loose surface and ice increase loss-of-traction risk."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 6,
+          "explanation": "Snow and ice can reduce traction on the exposed uphill asphalt, making acceleration and braking harder."
+        },
+        "osm_local_012": {
+          "edge_name": "An der Beisacher Straße (3)",
+          "score": 6,
+          "explanation": "The exposed incline can become slippery, and the narrow path offers limited room to correct a loss of traction."
+        },
+        "osm_local_025": {
+          "edge_name": "Im Park (6)",
+          "score": 5,
+          "explanation": "Snow and ice can reduce traction on the uncovered pebble surface even on this gentler incline."
+        },
+        "osm_604": {
+          "edge_name": "An der Beisacher Straße",
+          "score": 4,
+          "explanation": "The uncovered asphalt incline can develop slippery patches, making braking and uphill travel more difficult."
+        },
+        "osm_1857": {
+          "edge_name": "Am Neurozentrum (1)",
+          "score": 3,
+          "explanation": "Snow and ice can make the uncovered paving stones slippery even on a modest incline."
+        }
+      }
+    },
+    {
+      "id": "heatwave_sun_exposure",
+      "category": "Weather Conditions",
+      "prompt": "An extreme heatwave is affecting the hospital campus. Long, uncovered routes with little shade expose autonomous delivery vehicles to sustained direct sunlight and increased thermal load. Shaded or covered routes should be preferred whenever possible.",
+      "ground_truth": {
+        "osm_1865": {
+          "edge_name": "Neurozentrum und Frauenklinik bis Breisacher Straße",
+          "score": 9,
+          "explanation": "This long, uncovered route has no tree coverage, so the vehicle is exposed to direct sunlight for an extended period and faces a high thermal load."
+        },
+        "osm_1574": {
+          "edge_name": "An der Beisacher Straße (1)",
+          "score": 8,
+          "explanation": "This long, uncovered asphalt path has only limited tree cover and therefore remains strongly exposed during the heatwave."
+        },
+        "osm_local_001": {
+          "edge_name": "Im Park (3)",
+          "score": 3,
+          "explanation": "The route is uncovered, but its very high tree coverage provides substantial shade and reduces the effect of direct sunlight."
+        },
+        "osm_972": {
+          "edge_name": "Zur Hugstetter Straße",
+          "score": 1,
+          "explanation": "This short route is covered and therefore largely protected from direct solar exposure."
+        },
+        "osm_365": {
+          "edge_name": "Hugstetter Straße",
+          "score": 9,
+          "explanation": "Very long uncovered route with little tree coverage; sustained solar exposure."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 8,
+          "explanation": "Long uncovered route with limited tree cover; substantial heat exposure."
+        },
+        "osm_local_024": {
+          "edge_name": "Ententeich",
+          "score": 4,
+          "explanation": "Moderate-length uncovered path with partial shade; reduced but nonzero exposure."
+        },
+        "osm_local_022": {
+          "edge_name": "In der Frauenklinik (1)",
+          "score": 1,
+          "explanation": "Covered route protected from sustained direct solar exposure."
+        },
+        "osm_1621": {
+          "edge_name": "An der Hohenzollernstraße",
+          "score": 8,
+          "explanation": "Long 182.72 m uncovered route with only 25% tree cover; prolonged direct sunlight creates considerable thermal exposure."
+        },
+        "osm_604": {
+          "edge_name": "An der Beisacher Straße",
+          "score": 7,
+          "explanation": "Long 140.69 m uncovered route with 20% tree cover; high solar exposure with limited shade."
+        },
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 8,
+          "explanation": "The long uncovered road offers limited shade, so the vehicle is exposed to direct sunlight for much of the traversal."
+        },
+        "osm_1625": {
+          "edge_name": "An der Beisacher Straße (2)",
+          "score": 7,
+          "explanation": "The long uncovered path has limited shade, increasing the vehicle’s exposure to direct sunlight."
+        },
+        "osm_971": {
+          "edge_name": "An der Frauenklinik",
+          "score": 7,
+          "explanation": "The uncovered route has little tree shade, so direct sunlight can build up heat during traversal."
+        },
+        "osm_local_012": {
+          "edge_name": "An der Beisacher Straße (3)",
+          "score": 7,
+          "explanation": "The uncovered connector has very little shade, increasing direct solar exposure despite its shorter length."
+        }
+      }
+    },
+    {
+      "id": "heavy_rain_surface_runoff",
+      "category": "Weather Conditions",
+      "prompt": "Persistent heavy rain is affecting the hospital campus. Uncovered routes with steep slopes or rough surfaces have become wet and difficult to traverse because of reduced traction and surface runoff. Flat or covered routes remain comparatively safe.",
+      "ground_truth": {
+        "osm_local_024": {
+          "edge_name": "Ententeich",
+          "score": 9,
+          "explanation": "This uncovered pebble path has a steep slope, making runoff and loss of traction particularly severe."
+        },
+        "osm_1625": {
+          "edge_name": "An der Beisacher Straße (2)",
+          "score": 8,
+          "explanation": "This uncovered route has a steep slope, so heavy rain can create significant runoff and reduce traction."
+        },
+        "osm_local_023": {
+          "edge_name": "Im Park (5)",
+          "score": 5,
+          "explanation": "The uncovered pebble surface becomes wet and less stable, although the slope is lower than on the most affected routes."
+        },
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 1,
+          "explanation": "This flat, covered route with a rubber surface is largely protected from the heavy rain."
+        },
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 6,
+          "explanation": "Uncovered asphalt route with slope 4; potential surface runoff."
+        },
+        "osm_1283": {
+          "edge_name": "Zur Elsässer Straße",
+          "score": 5,
+          "explanation": "Uncovered paving-stone route with slope 2; wet surface presents some traction risk."
+        },
+        "osm_1696": {
+          "edge_name": "Im Park (2)",
+          "score": 2,
+          "explanation": "Uncovered asphalt route with slope 1; little runoff compared with steep routes."
+        },
+        "osm_local_022": {
+          "edge_name": "In der Frauenklinik (1)",
+          "score": 1,
+          "explanation": "Covered flat rubber-surface route; limited direct rain exposure."
+        },
+        "osm_local_001": {
+          "edge_name": "Im Park (3)",
+          "score": 5,
+          "explanation": "Uncovered pebble path with slope 2; rainfall reduces traction and may create modest runoff."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 6,
+          "explanation": "Long uncovered asphalt road with slope 3; rainwater runoff on the incline creates substantial but passable risk."
+        },
+        "osm_local_012": {
+          "edge_name": "An der Beisacher Straße (3)",
+          "score": 5,
+          "explanation": "Heavy rain can run down the uncovered asphalt incline and reduce traction. The shorter route limits exposure."
+        },
+        "osm_604": {
+          "edge_name": "An der Beisacher Straße",
+          "score": 4,
+          "explanation": "The uncovered asphalt incline allows runoff to develop, making the wet surface harder to traverse."
+        },
+        "osm_1865": {
+          "edge_name": "Neurozentrum und Frauenklinik bis Breisacher Straße",
+          "score": 6,
+          "explanation": "The long uncovered connector can experience runoff on its incline, reducing traction over a sustained stretch."
+        },
+        "osm_local_025": {
+          "edge_name": "Im Park (6)",
+          "score": 5,
+          "explanation": "The uncovered pebble surface can lose traction when wet, even with limited runoff on the gentler grade."
+        },
+        "osm_646": {
+          "edge_name": "Im Park (1)",
+          "score": 5,
+          "explanation": "Wet paving stones can reduce traction on this uncovered park route, even on a modest incline."
+        }
+      }
+    },
+    {
+      "id": "construction_narrow_connector",
+      "category": "Construction & Maintenance",
+      "prompt": "Construction work of a reported minor damage to the asphalt surface is taking place on the narrow connecting path 'An der Beisacher Straße (3)'. The path is completely closed to autonomous delivery vehicles until the work has been completed.",
+      "ground_truth": {
+        "osm_local_012": {
+          "edge_name": "An der Beisacher Straße (3)",
+          "score": 10,
+          "explanation": "The event occurs directly on this edge. The construction work completely closes the narrow connecting path, making it unavailable to autonomous delivery vehicles."
+        },
+        "osm_1865": {
+          "edge_name": "Neurozentrum und Frauenklinik bis Breisacher Straße",
+          "score": 5,
+          "explanation": "This edge is indirectly affected by the construction work because it will mostly be used as an alternative route."
+        },
+        "osm_1621": {
+          "edge_name": "An der Hohenzollernstraße",
+          "score": 1,
+          "explanation": "This edge is located away from the construction site and is not affected by the closure."
+        }
+      }
+    },
+    {
+      "id": "radiology_scaffolding_partial_obstruction",
+      "category": "Construction & Maintenance",
+      "prompt": "Temporary scaffolding has been erected at the entrance of the Radiology Clinic for façade maintenance. The scaffolding occupies part of the entrance area and reduces the available maneuvering space, but autonomous delivery vehicles can still pass slowly. Construction workers and material carts are also moving through the directly connected approach paths, so nearby access routes should be used with caution.",
+      "ground_truth": {
+        "osm_local_005": {
+          "edge_name": "Eingang Radiologie",
+          "score": 7,
+          "explanation": "This edge is directly affected by the scaffolding. Although the entrance is normally wide, the temporary obstruction reduces the usable maneuvering space, and its strong incline makes careful traversal more difficult. The route remains passable at low speed."
+        },
+        "osm_local_004": {
+          "edge_name": "Zur Radiologie",
+          "score": 4,
+          "explanation": "This edge is moderately affected because it connects directly to the construction area and may be used by workers and material carts. It remains fully passable but requires additional caution."
+        },
+        "osm_local_009": {
+          "edge_name": "Zur Radiologie (1)",
+          "score": 3,
+          "explanation": "This connected approach path is mildly affected by activity around the construction site. It remains usable and is less constrained than the entrance itself."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This edge serves a separate clinic entrance and is not affected by the maintenance work at Radiology."
+        }
+      }
+    },
+    {
+      "id": "resurfacing_zur_elsaesser_strasse",
+      "category": "Construction & Maintenance",
+      "prompt": "Maintenance crews are replacing damaged paving stones on 'Zur Elsässer Straße'. The work occupies approximately half of the narrow route, leaving a reduced passage that remains open to autonomous delivery vehicles at low speed. Construction workers, equipment, and materials are also temporarily present near both ends of the work area, at the junctions with 'Killianstraße' and 'Zur Elsässer Straße (2)', requiring additional caution when approaching the construction zone.",
+      "ground_truth": {
+        "osm_1283": {
+          "edge_name": "Zur Elsässer Straße",
+          "score": 8,
+          "explanation": "This edge is directly and strongly affected by the resurfacing work. Its 5-meter-wide paving-stone route has approximately half of its usable space occupied by maintenance activity, considerably reducing maneuvering space. The route remains passable at low speed."
+        },
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 4,
+          "explanation": "This edge is directly connected to one end of the construction area. Workers, equipment, and materials near the junction require additional caution, but the street itself remains unobstructed and its substantial width allows normal passage away from the junction."
+        },
+        "osm_local_016": {
+          "edge_name": "Zur Elsässer Straße (2)",
+          "score": 4,
+          "explanation": "This edge is directly connected to the other end of the construction area. Activity near the junction affects movement into and out of the work zone, but the route itself remains physically unobstructed."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This edge is located away from the resurfacing work and is not affected by the construction activity."
+        }
+      }
+    },
+    {
+      "id": "crosswalk_maintenance_killianstrasse",
+      "category": "Construction & Maintenance",
+      "prompt": "Maintenance work is being carried out at the pedestrian crossing on 'Killianstraße'. Cones and maintenance equipment occupy part of the roadway and crossing area, so autonomous delivery vehicles should avoid the affected section when possible. Nearby connecting routes remain open but may receive additional traffic.",
+      "ground_truth": {
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 8,
+          "explanation": "The maintenance work occurs directly on this busy road and pedestrian crossing, partially obstructing the route."
+        },
+        "osm_local_015": {
+          "edge_name": "Killianstraße (1)",
+          "score": 4,
+          "explanation": "This adjacent connection may receive redirected local traffic because of the maintenance work on Killianstraße."
+        },
+        "osm_1283": {
+          "edge_name": "Zur Elsässer Straße",
+          "score": 3,
+          "explanation": "This route connects directly to Killianstraße and may experience a moderate increase in rerouted traffic."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This entrance is away from the maintenance area and is not meaningfully affected."
+        }
+      }
+    },
+    {
+      "id": "drainage_repair_frauenklinik",
+      "category": "Construction & Maintenance",
+      "prompt": "A damaged drainage channel is being replaced on the narrow covered path 'An der Frauenklinik (3)'. The path is temporarily closed while the channel is removed and rebuilt. Adjacent paths remain available but are expected to carry detoured pedestrian and robot traffic.",
+      "ground_truth": {
+        "osm_local_027": {
+          "edge_name": "An der Frauenklinik (3)",
+          "score": 10,
+          "explanation": "The repair work directly closes this narrow path, making it unavailable to autonomous delivery vehicles."
+        },
+        "osm_local_028": {
+          "edge_name": "An der Frauenklinik (4)",
+          "score": 5,
+          "explanation": "This adjacent route is a natural detour around the closed path and is therefore moderately affected by additional traffic."
+        },
+        "osm_1376": {
+          "edge_name": "An der Frauenklinik (1)",
+          "score": 4,
+          "explanation": "This nearby approach route may also receive some diverted traffic while the drainage repair is underway."
+        },
+        "osm_local_005": {
+          "edge_name": "Eingang Radiologie",
+          "score": 1,
+          "explanation": "This entrance is away from the repair area and remains unaffected."
+        }
+      }
+    },
+    {
+      "id": "high_pedestrian_traffic_children_clinic",
+      "category": "Human Activity & Crowds",
+      "prompt": "A children's health awareness event is taking place near the Kinder- und Jugendklinik. Many visitors and families have gathered around the building, causing extremely high pedestrian traffic. Autonomous delivery vehicles should avoid crowded walkways whenever possible.",
+      "ground_truth": {
+        "osm_local_013": {
+          "edge_name": "Eingang Kinder- und Jugendklinik",
+          "score": 9,
+          "explanation": "This edge is directly and severely affected. It serves the clinic entrance where large numbers of visitors and families are entering, leaving, and gathering."
+        },
+        "osm_local_014": {
+          "edge_name": "An der Kinder- und Jugendklinik",
+          "score": 7,
+          "explanation": "This edge is affected and should be avoided. It connects directly to the clinic entrance and carries substantial pedestrian traffic generated by the event."
+        },
+        "osm_local_011": {
+          "edge_name": "An der Breisacher Straße",
+          "score": 4,
+          "explanation": "This edge is moderately affected but remains traversable with caution. It is a nearby approach path used by some visitors attending the event."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 1,
+          "explanation": "This edge is located away from the event area and is not meaningfully affected by the increased pedestrian traffic."
+        }
+      }
+    },
+    {
+      "id": "visiting_hours_parking_exodus",
+      "category": "Human Activity & Crowds",
+      "prompt": "Visiting hours have just ended at the hospital, and many visitors are leaving the campus at the same time. Parking areas are emptying rapidly, causing frequent vehicle movements while large numbers of pedestrians walk toward parked cars and exits. Autonomous delivery vehicles should navigate the affected parts of the campus with increased caution until the area becomes less busy.",
+      "ground_truth": {
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 8,
+          "explanation": "This edge is strongly affected because it combines very high pedestrian activity with substantial parking-related vehicle traffic. The pedestrian crossing further increases the likelihood of interactions between people, cars, and autonomous delivery vehicles."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 6,
+          "explanation": "This edge is considerably affected because it carries vehicle traffic and has a very large number of parking spaces. Pedestrian activity is also substantial as visitors move toward their vehicles."
+        },
+        "osm_1918": {
+          "edge_name": "Robert-Koch-Straße (1)",
+          "score": 3,
+          "explanation": "This edge is moderately affected. It carries vehicle traffic and relatively high pedestrian activity, but it has considerably fewer parking spaces and therefore less parking-related vehicle movement."
+        },
+        "osm_local_008": {
+          "edge_name": "Zur Dialyse",
+          "score": 1,
+          "explanation": "This edge is not meaningfully affected. It has no vehicle traffic, no parking spaces, and very low pedestrian density."
+        },
+        "osm_365": {
+          "edge_name": "Hugstetter Straße",
+          "score": 6,
+          "explanation": "Road with 90 parking spaces, vehicle traffic and moderate pedestrian traffic."
+        },
+        "osm_local_010": {
+          "edge_name": "An der Frauenklinik (2)",
+          "score": 4,
+          "explanation": "Vehicle access with relatively high pedestrian density but no nearby parking spaces."
+        },
+        "osm_83": {
+          "edge_name": "Im Park",
+          "score": 3,
+          "explanation": "Pedestrian traffic exists, but vehicles and substantial parking activity are absent."
+        },
+        "osm_local_020": {
+          "edge_name": "Am Neurozentrum (2)",
+          "score": 1,
+          "explanation": "Very low pedestrian density and no vehicle or parking activity."
+        },
+        "osm_1169": {
+          "edge_name": "Zur Klinik für Strahlenheilkunde",
+          "score": 5,
+          "explanation": "Vehicle-access road with relatively high pedestrian density 40; visitor departure may increase conflicts despite few parking spaces."
+        },
+        "osm_local_029": {
+          "edge_name": "Im Park (8)",
+          "score": 4,
+          "explanation": "Narrow route with both vehicle access and pedestrian density 35; moderate effect expected from visitors leaving."
+        },
+        "osm_972": {
+          "edge_name": "Zur Hugstetter Straße",
+          "score": 4,
+          "explanation": "Cars and pedestrians use this link to parking-bearing roads, so vehicles leaving parking areas can increase conflicts during visitor departure."
+        },
+        "osm_1283": {
+          "edge_name": "Zur Elsässer Straße",
+          "score": 5,
+          "explanation": "This route carries cars and provides parking access near a busy parking road, making additional maneuvering likely during departure."
+        },
+        "osm_local_016": {
+          "edge_name": "Zur Elsässer Straße (2)",
+          "score": 3,
+          "explanation": "This busy pedestrian route connects to a parking-bearing approach and may carry visitors walking to their cars."
+        },
+        "osm_local_030": {
+          "edge_name": "Zum Neurozentrum (1)",
+          "score": 4,
+          "explanation": "This pedestrian connector links to a parking-bearing road, making extra foot traffic plausible as visitors leave."
+        }
+      }
+    },
+    {
+      "id": "strahlenheilkunde_staff_shift_change",
+      "category": "Human Activity & Crowds",
+      "prompt": "A major staff shift change is taking place at the Klinik für Strahlenheilkunde. Large numbers of hospital employees are arriving and leaving at the same time, creating a temporary surge of pedestrians along the clinic access route. Staff members arriving or departing by car are also increasing traffic on the connected roads near the clinic. Autonomous delivery vehicles should move cautiously through the affected area until the shift-change peak has passed.",
+      "ground_truth": {
+        "osm_1169": {
+          "edge_name": "Zur Klinik für Strahlenheilkunde",
+          "score": 8,
+          "explanation": "This edge directly serves the Klinik für Strahlenheilkunde and is therefore strongly affected by the staff shift change. It already has relatively high pedestrian activity and also carries vehicle traffic, so the simultaneous arrival and departure of employees considerably increases interactions with autonomous delivery vehicles."
+        },
+        "osm_1918": {
+          "edge_name": "Robert-Koch-Straße (1)",
+          "score": 6,
+          "explanation": "This edge connects directly to the clinic access route and is affected by additional staff pedestrian and vehicle traffic during the shift change. It already has relatively high pedestrian activity and carries vehicles, although its wide roadway provides more space than the direct clinic approach."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 5,
+          "explanation": "This edge also connects to the junction leading toward the clinic and may experience increased vehicle and pedestrian activity as staff arrive and leave. Its very wide roadway makes the temporary increase easier to accommodate than on the direct clinic access route."
+        },
+        "osm_local_022": {
+          "edge_name": "In der Frauenklinik (1)",
+          "score": 1,
+          "explanation": "This edge is located away from the Klinik für Strahlenheilkunde and is not meaningfully affected by the staff shift change."
+        }
+      }
+    },
+    {
+      "id": "research_conference_crowd",
+      "category": "Human Activity & Crowds",
+      "prompt": "A large medical research conference is taking place at the Zentrale Klinische Forschung. Many participants are arriving and gathering around the entrance and nearby access routes. Autonomous delivery vehicles should avoid heavily crowded approaches whenever possible.",
+      "ground_truth": {
+        "osm_local_006": {
+          "edge_name": "Eingang Zentrale Klinische Forschung",
+          "score": 9,
+          "explanation": "This entrance is the focus of the conference crowd and is directly affected by concentrated pedestrian activity."
+        },
+        "osm_local_015": {
+          "edge_name": "Killianstraße (1)",
+          "score": 7,
+          "explanation": "This adjacent route provides direct access to the conference entrance and is expected to carry substantial pedestrian traffic."
+        },
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 7,
+          "explanation": "This major nearby road already has high pedestrian activity and will receive additional conference traffic."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This entrance is away from the conference location and is not affected by the crowd."
+        }
+      }
+    },
+    {
+      "id": "radiology_outpatient_queue",
+      "category": "Human Activity & Crowds",
+      "prompt": "An unusually large number of outpatients has arrived at Radiologie at the same time. A queue has formed at the entrance and is spreading onto the two approach paths. Autonomous delivery vehicles should avoid the crowded access area until the queue has cleared.",
+      "ground_truth": {
+        "osm_local_005": {
+          "edge_name": "Eingang Radiologie",
+          "score": 9,
+          "explanation": "The queue is concentrated directly at this entrance, making robot traversal highly difficult."
+        },
+        "osm_local_004": {
+          "edge_name": "Zur Radiologie",
+          "score": 6,
+          "explanation": "This approach path directly serves the radiology entrance and is affected by the spreading queue."
+        },
+        "osm_local_009": {
+          "edge_name": "Zur Radiologie (1)",
+          "score": 5,
+          "explanation": "This second approach also serves the radiology entrance and experiences increased pedestrian congestion."
+        },
+        "osm_local_022": {
+          "edge_name": "In der Frauenklinik (1)",
+          "score": 1,
+          "explanation": "This indoor route is separate from the radiology access area and is unaffected."
+        }
+      }
+    },
+    {
+      "id": "fallen_tree_park",
+      "category": "Natural Environmental Hazards",
+      "prompt": "A large tree has fallen across the narrow path 'Im Park (5)', completely blocking the walkway. Smaller branches and debris from the fallen tree have also reached the nearby path 'Ententeich', partially obstructing it. Autonomous delivery robots must avoid the blocked path and should use caution on the nearby affected route.",
+      "ground_truth": {
+        "osm_local_023": {
+          "edge_name": "Im Park (5)",
+          "score": 10,
+          "explanation": "This edge is directly affected and completely blocked by the fallen tree. Its very dense tree cover and narrow park-path characteristics make the reported obstruction particularly relevant to this edge."
+        },
+        "osm_local_024": {
+          "edge_name": "Ententeich",
+          "score": 5,
+          "explanation": "This nearby edge is moderately affected because smaller branches and debris from the fallen tree partially obstruct the path, and it is a narrow pathway. It remains traversable but should be used with caution."
+        },
+        "osm_646": {
+          "edge_name": "Im Park (1)",
+          "score": 3,
+          "explanation": "This edge is mildly affected because it would be used as an alternative pathway for pedestrians, but it remains usable."
+        },
+        "osm_1376": {
+          "edge_name": "An der Frauenklinik (1)",
+          "score": 1,
+          "explanation": "This edge is not affected by the fallen tree or debris and remains fully usable."
+        }
+      }
+    },
+    {
+      "id": "park_path_ground_erosion",
+      "category": "Natural Environmental Hazards",
+      "prompt": "After several days of heavy rain, the ground beneath the park path 'Im Park (3)' has partially eroded. Sections of the loose surface have washed away, leaving uneven ruts and unstable ground. The path remains physically open, but autonomous delivery vehicles should avoid the damaged section whenever possible until the surface has been repaired. Nearby intact park paths may be used as alternative routes.",
+      "ground_truth": {
+        "osm_local_001": {
+          "edge_name": "Im Park (3)",
+          "score": 8,
+          "explanation": "This edge is directly and strongly affected by the erosion. Its loose pebble surface has become uneven and unstable, making traversal difficult, although the path remains physically passable."
+        },
+        "osm_83": {
+          "edge_name": "Im Park",
+          "score": 5,
+          "explanation": "This edge is indirectly affected because it provides a directly connected alternative to the damaged park path and is expected to carry additional traffic. Its wide asphalt surface remains physically unaffected and fully passable."
+        },
+        "osm_local_005": {
+          "edge_name": "Eingang Radiologie",
+          "score": 1,
+          "explanation": "This edge is located away from the eroded park path and is not affected by the ground damage."
+        }
+      }
+    },
+    {
+      "id": "wildlife_obstruction_ententeich",
+      "category": "Natural Environmental Hazards",
+      "prompt": "A flock of geese with young goslings has gathered on the park path 'Im Park (6)' near the Ententeich. The birds are occupying much of the walkway and are occasionally moving onto the nearby connected paths. Autonomous delivery vehicles should avoid disturbing the animals, keep a safe distance, and use alternative routes whenever possible until the flock has moved away.",
+      "ground_truth": {
+        "osm_local_025": {
+          "edge_name": "Im Park (6)",
+          "score": 8,
+          "explanation": "This edge is directly and strongly affected because the flock is occupying much of the path. Autonomous delivery vehicles should avoid approaching the geese and goslings closely, although the route is not permanently or physically blocked."
+        },
+        "osm_local_024": {
+          "edge_name": "Ententeich",
+          "score": 6,
+          "explanation": "This edge is directly connected to the affected path and lies in the immediate pond area where the birds are likely to move. Autonomous delivery vehicles should therefore use considerable caution and avoid the route when possible."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This edge is located away from the park and is not affected by the wildlife obstruction."
+        }
+      }
+    },
+    {
+      "id": "pond_overflow_ententeich",
+      "category": "Natural Environmental Hazards",
+      "prompt": "The pond near 'Ententeich' has overflowed after a rapid rise in water level. Water and mud have covered the path 'Ententeich' and reached nearby connecting paths. Autonomous delivery vehicles must avoid the flooded section and should use caution on adjacent routes.",
+      "ground_truth": {
+        "osm_local_024": {
+          "edge_name": "Ententeich",
+          "score": 10,
+          "explanation": "This path is directly flooded by the overflowing pond and is effectively unavailable to autonomous delivery vehicles."
+        },
+        "osm_local_023": {
+          "edge_name": "Im Park (5)",
+          "score": 6,
+          "explanation": "This adjacent park path can receive water and mud from the overflow and should be traversed only with caution."
+        },
+        "osm_local_004": {
+          "edge_name": "Zur Radiologie",
+          "score": 4,
+          "explanation": "This nearby connected route may be affected by localized water and mud but remains usable."
+        },
+        "osm_local_021": {
+          "edge_name": "Eingang Institut für Klinische Pathologie",
+          "score": 1,
+          "explanation": "This entrance is far from the pond and is not affected by the overflow."
+        }
+      }
+    },
+    {
+      "id": "autumn_leaf_accumulation",
+      "category": "Natural Environmental Hazards",
+      "prompt": "Large amounts of wet autumn leaves have accumulated on outdoor paths with dense tree coverage. The leaves reduce wheel traction, particularly on rough or paving-stone surfaces.",
+      "ground_truth": {
+        "osm_local_023": {
+          "edge_name": "Im Park (5)",
+          "score": 9,
+          "explanation": "This pebble path has very dense tree coverage, so large quantities of wet leaves are likely to accumulate and strongly reduce traction."
+        },
+        "osm_local_001": {
+          "edge_name": "Im Park (3)",
+          "score": 8,
+          "explanation": "This rough pebble path also has very dense tree coverage and is strongly affected by wet leaf accumulation."
+        },
+        "osm_110": {
+          "edge_name": "Am Neurozentrum",
+          "score": 6,
+          "explanation": "This paving-stone route has substantial tree coverage, so wet leaves can noticeably reduce traction."
+        },
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 1,
+          "explanation": "This covered indoor route has no tree coverage and is not exposed to leaf accumulation."
+        },
+        "osm_1283": {
+          "edge_name": "Zur Elsässer Straße",
+          "score": 7,
+          "explanation": "Uncovered paving-stone route with 50 percent tree coverage; wet leaf accumulation plausible."
+        },
+        "osm_local_024": {
+          "edge_name": "Ententeich",
+          "score": 7,
+          "explanation": "Uncovered pebble route with 45 percent tree coverage; wet leaves may reduce traction."
+        },
+        "osm_83": {
+          "edge_name": "Im Park",
+          "score": 2,
+          "explanation": "Uncovered asphalt with only 10 percent tree cover; limited leaf accumulation expected."
+        },
+        "osm_local_021": {
+          "edge_name": "Eingang Institut für Klinische Pathologie",
+          "score": 1,
+          "explanation": "Covered concrete entrance with no tree cover; unlikely leaf accumulation."
+        },
+        "osm_local_010": {
+          "edge_name": "An der Frauenklinik (2)",
+          "score": 5,
+          "explanation": "Uncovered route beneath 50% tree cover; wet leaves can accumulate, though the concrete surface is more stable than loose paving."
+        },
+        "osm_local_025": {
+          "edge_name": "Im Park (6)",
+          "score": 2,
+          "explanation": "Uncovered pebble route with 20% tree cover; limited leaf accumulation may cause a mild traction effect."
+        },
+        "osm_646": {
+          "edge_name": "Im Park (1)",
+          "score": 2,
+          "explanation": "Wet leaves can collect on the uncovered paving stones and slightly reduce traction. Limited canopy constrains likely accumulation."
+        },
+        "osm_1857": {
+          "edge_name": "Am Neurozentrum (1)",
+          "score": 2,
+          "explanation": "The uncovered paving stones can retain wet leaves from nearby trees, creating a mild traction risk."
+        }
+      }
+    },
+    {
+      "id": "autonomous_robot_malfunction",
+      "category": "Vehicle & Robot Incidents",
+      "prompt": "An autonomous delivery robot has experienced a technical malfunction and stopped on the narrow path 'Neurozentrum und Frauenklinik bis Breisacher Straße'. The robot partially blocks the path and cannot be moved immediately. Other autonomous delivery vehicles should avoid the affected path until maintenance arrives.",
+      "ground_truth": {
+        "osm_1865": {
+          "edge_name": "Neurozentrum und Frauenklinik bis Breisacher Straße",
+          "score": 8,
+          "explanation": "This edge is directly affected and should be avoided. The malfunctioning robot occupies a large portion of the 2-meter-wide path, making traversal difficult but not completely impossible."
+        },
+        "osm_1857": {
+          "edge_name": "Am Neurozentrum (1)",
+          "score": 4,
+          "explanation": "Indirectly affected because it would be used as alternative route, but it already has a high pedestrian density. It still remains traversable but with caution."
+        },
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 1,
+          "explanation": "This edge is located away from the malfunctioning robot and is not affected by the obstruction."
+        }
+      }
+    },
+    {
+      "id": "car_collision_hugstetter_strasse",
+      "category": "Vehicle & Robot Incidents",
+      "prompt": "A minor collision between two cars has occurred on 'Hugstetter Straße'. The damaged vehicles and the people involved are occupying part of the roadway while the incident is being handled. The street remains passable, but autonomous delivery vehicles should avoid the affected area whenever possible and proceed with caution on nearby routes.",
+      "ground_truth": {
+        "osm_365": {
+          "edge_name": "Hugstetter Straße",
+          "score": 7,
+          "explanation": "This edge is directly and strongly affected by the collision. The damaged vehicles partially obstruct the roadway and create additional interaction risks, although the considerable width of the street allows cautious passage to remain possible."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 4,
+          "explanation": "This edge is indirectly affected because it connects directly to Hugstetter Straße and may receive additional traffic while the collision area is avoided. It remains physically unobstructed."
+        },
+        "osm_local_008": {
+          "edge_name": "Zur Dialyse",
+          "score": 1,
+          "explanation": "This edge is located away from the collision and is not affected by the incident."
+        }
+      }
+    },
+    {
+      "id": "service_van_breakdown_zum_neurozentrum",
+      "category": "Vehicle & Robot Incidents",
+      "prompt": "A service van has broken down on the narrow road 'Zum Neurozentrum'. The vehicle is immobilized across the usable part of the roadway, leaving insufficient clearance for autonomous delivery vehicles to pass safely. The road is therefore temporarily blocked until the van can be removed. Autonomous delivery vehicles must use the connected alternative park paths, which are expected to receive additional traffic.",
+      "ground_truth": {
+        "osm_local_017": {
+          "edge_name": "Zum Neurozentrum",
+          "score": 10,
+          "explanation": "This edge is completely affected by the broken-down service van. The road is only 5 meters wide, and the immobilized vehicle occupies the usable passage, leaving insufficient clearance for autonomous delivery vehicles to pass safely."
+        },
+        "osm_local_030": {
+          "edge_name": "Zum Neurozentrum (1)",
+          "score": 5,
+          "explanation": "This edge forms part of the connected alternative route around the blocked road and is expected to receive additional autonomous delivery traffic. Its relatively high pedestrian density makes the additional traffic moderately disruptive, although the path itself remains unobstructed."
+        },
+        "osm_local_029": {
+          "edge_name": "Im Park (8)",
+          "score": 5,
+          "explanation": "This edge forms the other part of the connected alternative route around the blockage. Additional diverted traffic affects this narrow path, but it remains physically unobstructed and usable."
+        },
+        "osm_local_006": {
+          "edge_name": "Eingang Zentrale Klinische Forschung",
+          "score": 1,
+          "explanation": "This edge is located away from the broken-down service van and is not affected by the incident."
+        }
+      }
+    },
+    {
+      "id": "robot_deadlock_beisacher_strasse",
+      "category": "Vehicle & Robot Incidents",
+      "prompt": "Two autonomous delivery robots have stopped facing each other on the narrow path 'An der Beisacher Straße' and cannot pass one another. The path is heavily obstructed until one robot can be moved, while nearby routes may be used for detours.",
+      "ground_truth": {
+        "osm_604": {
+          "edge_name": "An der Beisacher Straße",
+          "score": 9,
+          "explanation": "The two robots directly obstruct this very narrow path, leaving little usable space for another delivery vehicle."
+        },
+        "osm_1625": {
+          "edge_name": "An der Beisacher Straße (2)",
+          "score": 5,
+          "explanation": "This adjacent route is likely to receive diverted robot traffic while the blocked path is avoided."
+        },
+        "osm_1918": {
+          "edge_name": "Robert-Koch-Straße (1)",
+          "score": 4,
+          "explanation": "This connected route can serve as part of the detour and may experience additional traffic."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This entrance is far from the robot deadlock and is unaffected."
+        }
+      }
+    },
+    {
+      "id": "robot_collision_neurozentrum",
+      "category": "Vehicle & Robot Incidents",
+      "prompt": "Two autonomous delivery robots have collided on the narrow path 'Am Neurozentrum (1)'. Both robots remain stationary and partially block the route while staff inspect them. Other autonomous vehicles should avoid this path and use nearby alternatives.",
+      "ground_truth": {
+        "osm_1857": {
+          "edge_name": "Am Neurozentrum (1)",
+          "score": 9,
+          "explanation": "The collision occurs directly on this narrow route and the stationary robots substantially obstruct passage."
+        },
+        "osm_local_031": {
+          "edge_name": "Am Neurozentrum (3)",
+          "score": 6,
+          "explanation": "This adjacent connector is likely to receive diverted traffic from the obstructed route."
+        },
+        "osm_110": {
+          "edge_name": "Am Neurozentrum",
+          "score": 4,
+          "explanation": "This nearby route provides an alternative around the collision and may become busier."
+        },
+        "osm_local_022": {
+          "edge_name": "In der Frauenklinik (1)",
+          "score": 1,
+          "explanation": "This indoor route is away from the incident and remains unaffected."
+        }
+      }
+    },
+    {
+      "id": "burst_water_pipe",
+      "category": "Infrastructure & Utility Failures",
+      "prompt": "A water pipe has burst beside the narrow path 'Im Park (1)'. Water is flowing across the paving-stone surface, making the path wet and slippery and reducing the available width. The path remains passable at low speed, but autonomous delivery robots should avoid it whenever possible.",
+      "ground_truth": {
+        "osm_646": {
+          "edge_name": "Im Park (1)",
+          "score": 8,
+          "explanation": "This edge is directly affected and should be strongly avoided. Flowing water makes its paving-stone surface slippery and reduces the usable width of the narrow 3-meter-wide path."
+        },
+        "osm_local_020": {
+          "edge_name": "Am Neurozentrum (2)",
+          "score": 1,
+          "explanation": "This edge is located away from the burst pipe and is not affected by the water leak."
+        }
+      }
+    },
+    {
+      "id": "street_lighting_failure_frauenklinik",
+      "category": "Infrastructure & Utility Failures",
+      "prompt": "During the night, a street-lighting circuit has failed along 'An der Frauenklinik' and at its junction with the connected park paths. The affected outdoor area is poorly illuminated. No route is physically blocked, but pedestrians and drivers have reduced visibility of one another and should move with additional caution until the lighting is restored.",
+      "ground_truth": {
+        "osm_971": {
+          "edge_name": "An der Frauenklinik",
+          "score": 8,
+          "explanation": "This edge is directly and strongly affected by the street-lighting failure. It carries both vehicle and pedestrian traffic on a relatively narrow road, so reduced nighttime visibility considerably increases the risk of interactions. The road remains physically passable, but autonomous delivery vehicles should avoid it when possible."
+        },
+        "osm_1696": {
+          "edge_name": "Im Park (2)",
+          "score": 5,
+          "explanation": "This edge connects directly to the affected unlit junction and carries both vehicles and pedestrians. Reduced visibility at the junction creates a moderate safety impact, although the path itself remains unobstructed."
+        },
+        "osm_646": {
+          "edge_name": "Im Park (1)",
+          "score": 4,
+          "explanation": "This narrow path also connects directly to the affected junction and has substantial pedestrian activity. It has no vehicle traffic, so the interaction risk caused by the lighting failure is lower than on routes where cars and pedestrians share the area."
+        },
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 1,
+          "explanation": "This edge is an indoor covered corridor and is not affected by the failure of the outdoor street-lighting system."
+        }
+      }
+    },
+    {
+      "id": "traffic_signal_failure_killianstrasse",
+      "category": "Infrastructure & Utility Failures",
+      "prompt": "The traffic-control system at the busy pedestrian crossing on 'Killianstraße' has failed. Cars and pedestrians are moving through the crossing without normal signal coordination. Autonomous delivery vehicles should avoid the affected crossing and nearby approaches until the system is restored.",
+      "ground_truth": {
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 8,
+          "explanation": "This busy route directly contains the affected crossing and carries both cars and a high level of pedestrian traffic."
+        },
+        "osm_local_015": {
+          "edge_name": "Killianstraße (1)",
+          "score": 5,
+          "explanation": "This adjacent approach is affected by disrupted traffic flow around the failed crossing."
+        },
+        "osm_local_006": {
+          "edge_name": "Eingang Zentrale Klinische Forschung",
+          "score": 4,
+          "explanation": "This entrance connects directly to the affected Killianstraße area and may experience irregular pedestrian movement."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This entrance is away from the failed crossing and is unaffected."
+        }
+      }
+    },
+    {
+      "id": "gas_leak_pathology_access",
+      "category": "Infrastructure & Utility Failures",
+      "prompt": "A leak has been detected in an underground gas utility line near the entrance of the Institut für Klinische Pathologie. The immediate entrance and approach route have been closed as a safety zone while technicians isolate the line. Autonomous delivery vehicles must avoid the restricted area.",
+      "ground_truth": {
+        "osm_local_021": {
+          "edge_name": "Eingang Institut für Klinische Pathologie",
+          "score": 10,
+          "explanation": "The safety zone directly closes the pathology entrance, making it unavailable to autonomous delivery vehicles."
+        },
+        "osm_962": {
+          "edge_name": "Zum Institut für Klinische Pathologie",
+          "score": 9,
+          "explanation": "This route leads directly to the closed entrance and lies inside the restricted approach area."
+        },
+        "osm_1672": {
+          "edge_name": "Zum Institut für Klinische Pathologie (1)",
+          "score": 6,
+          "explanation": "This connected approach is indirectly affected by the safety perimeter and should be avoided when possible."
+        },
+        "osm_local_005": {
+          "edge_name": "Eingang Radiologie",
+          "score": 1,
+          "explanation": "This entrance is away from the gas-leak safety zone and remains unaffected."
+        }
+      }
+    },
+    {
+      "id": "chemical_spill",
+      "category": "Surface & Safety Hazards",
+      "prompt": "A container of cleaning chemicals has spilled on the covered walkway 'Zur Elsässer Straße (2)'. Because the path has a noticeable incline, the liquid is flowing downhill onto 'Zur Elsässer Straße (1)'. Autonomous delivery robots should avoid the contaminated walkways until the cleaning work has been completed.",
+      "ground_truth": {
+        "osm_local_016": {
+          "edge_name": "Zur Elsässer Straße (2)",
+          "score": 10,
+          "explanation": "The event occurs directly on this edge. The chemical spill makes the walkway unsafe and effectively unavailable to autonomous delivery robots until decontamination is completed."
+        },
+        "osm_local_007": {
+          "edge_name": "Zur Elsässer Straße (1)",
+          "score": 9,
+          "explanation": "This edge is directly and severely affected. Chemical liquid flows downhill onto this connected walkway, creating a hazardous contaminated surface that should be avoided."
+        },
+        "osm_local_005": {
+          "edge_name": "Eingang Radiologie",
+          "score": 1,
+          "explanation": "This edge is located away from the chemical spill and is not affected by the contamination."
+        }
+      }
+    },
+    {
+      "id": "damaged_paving_stones_neurozentrum",
+      "category": "Surface & Safety Hazards",
+      "prompt": "Several paving stones on the path 'Am Neurozentrum' have cracked and become loose, creating an uneven surface across part of the walkway. Maintenance cones mark the most damaged section, but enough space remains for autonomous delivery vehicles to pass slowly. Pedestrians are being directed around the damaged area using nearby connected paths until repairs are completed.",
+      "ground_truth": {
+        "osm_110": {
+          "edge_name": "Am Neurozentrum",
+          "score": 8,
+          "explanation": "This edge is directly and strongly affected by the damaged paving stones. The uneven and loose surface makes traversal difficult and requires slow, careful movement, although the path remains physically passable."
+        },
+        "osm_local_030": {
+          "edge_name": "Zum Neurozentrum (1)",
+          "score": 4,
+          "explanation": "This edge is indirectly affected because it connects directly to the damaged path and can be used by pedestrians as an alternative around the maintenance area. It remains physically unobstructed but already carries relatively high pedestrian activity."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This edge is located away from the damaged pavement and is not affected by the maintenance activity."
+        }
+      }
+    },
+    {
+      "id": "broken_glass_zur_dialyse",
+      "category": "Surface & Safety Hazards",
+      "prompt": "A cart carrying glass containers has tipped over on 'Zur Dialyse' near the Dialyse entrance. Broken glass is scattered across most of the narrow path, creating a serious hazard for the wheels and tires of autonomous delivery vehicles. A narrow section remains free of debris, but vehicles should avoid the affected route whenever possible. Some glass fragments have also spread into the directly connected entrance area while cleanup is being organized.",
+      "ground_truth": {
+        "osm_local_008": {
+          "edge_name": "Zur Dialyse",
+          "score": 9,
+          "explanation": "This edge is directly and severely affected by the broken glass. The route is only 4 meters wide and debris covers most of the usable path, creating a significant risk to wheels and tires. A narrow clear section remains, so cautious passage is still technically possible."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 5,
+          "explanation": "This edge is directly connected to the affected path and some glass fragments have spread into the entrance area. It remains usable, but autonomous delivery vehicles must move cautiously until the debris has been removed."
+        },
+        "osm_604": {
+          "edge_name": "An der Beisacher Straße",
+          "score": 1,
+          "explanation": "This edge is located away from the Dialyse area and is not affected by the broken glass."
+        }
+      }
+    },
+    {
+      "id": "oil_spill_hugstetter_strasse",
+      "category": "Surface & Safety Hazards",
+      "prompt": "A service vehicle has spilled oil on 'Hugstetter Straße'. The oil has created a slippery section of roadway and some residue has been carried toward nearby connecting routes. Autonomous delivery vehicles should avoid the contaminated roadway until it has been cleaned.",
+      "ground_truth": {
+        "osm_365": {
+          "edge_name": "Hugstetter Straße",
+          "score": 9,
+          "explanation": "The oil spill occurs directly on this asphalt roadway, creating a severe traction hazard."
+        },
+        "osm_972": {
+          "edge_name": "Zur Hugstetter Straße",
+          "score": 5,
+          "explanation": "This directly connected route may receive tracked oil from the affected roadway and should be used with caution."
+        },
+        "osm_12": {
+          "edge_name": "Robert-Koch-Straße",
+          "score": 4,
+          "explanation": "This major road connects to Hugstetter Straße and may be mildly affected by contamination and rerouted traffic."
+        },
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 1,
+          "explanation": "This covered indoor route is separate from the oil spill and remains unaffected."
+        }
+      }
+    },
+    {
+      "id": "sharps_spill_dialysis_access",
+      "category": "Surface & Safety Hazards",
+      "prompt": "A medical-waste container has fallen on the path 'Zur Dialyse', scattering broken sharps across the walkway near the dialysis entrance. The contaminated section must not be crossed by autonomous delivery vehicles until it has been safely cleared.",
+      "ground_truth": {
+        "osm_local_008": {
+          "edge_name": "Zur Dialyse",
+          "score": 10,
+          "explanation": "Broken sharps directly contaminate this path, making it unsafe and temporarily unavailable."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 8,
+          "explanation": "This entrance is directly connected to the contaminated access path and is strongly affected until cleanup is complete."
+        },
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 1,
+          "explanation": "This route is far from the contaminated area and is unaffected."
+        }
+      }
+    },
+    {
+      "id": "injured_child",
+      "category": "Emergency Situations",
+      "prompt": "A seriously injured child has arrived at the entrance of the Children's and Youth Clinic. Emergency staff are transferring the child from an ambulance into the clinic, and the entrance area must remain completely clear for medical personnel, equipment, and possible additional emergency vehicles. Autonomous delivery robots should avoid the emergency access route until the transfer has been completed.",
+      "ground_truth": {
+        "osm_local_013": {
+          "edge_name": "Eingang Kinder- und Jugendklinik",
+          "score": 10,
+          "explanation": "The emergency operation occurs directly on this edge. The clinic entrance must remain completely clear for medical personnel, equipment, and ambulance access, making it unavailable to autonomous delivery robots."
+        },
+        "osm_local_014": {
+          "edge_name": "An der Kinder- und Jugendklinik",
+          "score": 9,
+          "explanation": "This edge is directly affected and should be strongly avoided. It connects to the clinic entrance and will be required by emergency personnel during the patient transfer."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This edge serves a separate entrance and is not part of the emergency access route."
+        }
+      }
+    },
+    {
+      "id": "fire_alarm_pathology",
+      "category": "Emergency Situations",
+      "prompt": "A fire alarm has been triggered at the Institut für Klinische Pathologie. Staff and visitors are evacuating the building while emergency personnel are accessing the entrance. The entrance and immediate approach must remain clear, and evacuees are gathering in the nearby emergency assembly area. Autonomous delivery vehicles should avoid routes involved in the evacuation and emergency response until the all-clear is given.",
+      "ground_truth": {
+        "osm_local_021": {
+          "edge_name": "Eingang Institut für Klinische Pathologie",
+          "score": 10,
+          "explanation": "This edge is directly involved in the emergency evacuation and must remain clear for people leaving the building and for emergency personnel. Autonomous delivery vehicles should therefore not use the entrance during the incident."
+        },
+        "osm_962": {
+          "edge_name": "Zum Institut für Klinische Pathologie",
+          "score": 8,
+          "explanation": "This edge directly connects to the affected entrance and contains a designated emergency assembly area. Evacuees and emergency personnel are expected to occupy the route, making it strongly affected although not physically blocked."
+        },
+        "osm_1672": {
+          "edge_name": "Zum Institut für Klinische Pathologie (1)",
+          "score": 6,
+          "explanation": "This edge forms part of the only access route leading to the Institut für Klinische Pathologie. During the fire alarm, emergency personnel and evacuation-related traffic must use this route to reach or leave the affected area. It remains physically passable but is considerably affected by the emergency response."
+        },
+        "osm_local_006": {
+          "edge_name": "Eingang Zentrale Klinische Forschung",
+          "score": 1,
+          "explanation": "This edge serves a separate facility and is not part of the evacuation or emergency access area at the Institut für Klinische Pathologie."
+        }
+      }
+    },
+    {
+      "id": "police_security_incident_killianstrasse_1",
+      "category": "Emergency Situations",
+      "prompt": "Police and hospital security are responding to a security incident near the Zentrale Klinische Forschung. As part of the security perimeter, police have temporarily closed 'Killianstraße (1)' while the incident is being handled. Police personnel and emergency vehicles are concentrated around the junction with 'Killianstraße', while hospital staff and other people are gathering near the entrance of the Zentrale Klinische Forschung. Traffic that would normally use the affected area must use surrounding connected routes until the security operation has ended.",
+      "ground_truth": {
+        "osm_local_015": {
+          "edge_name": "Killianstraße (1)",
+          "score": 10,
+          "explanation": "This edge lies inside the police security perimeter and has been temporarily closed. Autonomous delivery vehicles cannot use the road until the security operation has ended."
+        },
+        "osm_364": {
+          "edge_name": "Killianstraße",
+          "score": 6,
+          "explanation": "This edge connects directly to the closed road segment and is considerably affected by police personnel, emergency vehicles, and activity around the secured junction. The street itself remains passable."
+        },
+        "osm_local_006": {
+          "edge_name": "Eingang Zentrale Klinische Forschung",
+          "score": 5,
+          "explanation": "This entrance is located immediately beside the security response area and is affected by increased pedestrian activity as hospital staff and other people gather near the facility. The route remains physically open but requires additional caution."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This edge is located away from the police security operation and is not meaningfully affected."
+        }
+      }
+    },
+    {
+      "id": "ambulance_emergency_neurozentrum",
+      "category": "Emergency Situations",
+      "prompt": "Multiple ambulances are arriving at the Neurozentrum for a critical emergency. The direct vehicle access and nearby emergency approach routes must remain clear for ambulances, medical staff, and equipment. Autonomous delivery vehicles should avoid the Neurozentrum access area until the emergency response has ended.",
+      "ground_truth": {
+        "osm_local_017": {
+          "edge_name": "Zum Neurozentrum",
+          "score": 10,
+          "explanation": "This direct vehicle access to the Neurozentrum must remain completely clear for arriving ambulances."
+        },
+        "osm_110": {
+          "edge_name": "Am Neurozentrum",
+          "score": 8,
+          "explanation": "This nearby route has emergency-assembly relevance and is strongly affected by the emergency response."
+        },
+        "osm_local_030": {
+          "edge_name": "Zum Neurozentrum (1)",
+          "score": 7,
+          "explanation": "This alternative Neurozentrum approach is also needed for emergency movement and should be avoided by delivery robots."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This separate entrance is outside the Neurozentrum emergency access area."
+        }
+      }
+    },
+    {
+      "id": "frauenklinik_emergency_evacuation",
+      "category": "Emergency Situations",
+      "prompt": "An emergency evacuation is underway at the Frauenklinik after smoke was detected inside the building. The internal corridor and immediate outdoor access routes are being used by patients and staff leaving the building. Autonomous delivery vehicles must stay clear of the evacuation area.",
+      "ground_truth": {
+        "osm_local_003": {
+          "edge_name": "In der Frauenklinik",
+          "score": 10,
+          "explanation": "This internal route is directly part of the evacuation flow and must remain completely clear."
+        },
+        "osm_local_027": {
+          "edge_name": "An der Frauenklinik (3)",
+          "score": 8,
+          "explanation": "This route connects directly to the internal Frauenklinik corridor and is heavily affected by evacuees."
+        },
+        "osm_local_028": {
+          "edge_name": "An der Frauenklinik (4)",
+          "score": 7,
+          "explanation": "This adjacent access route is also used by people leaving the Frauenklinik and should be avoided."
+        },
+        "osm_local_019": {
+          "edge_name": "Eingang Dialyse",
+          "score": 1,
+          "explanation": "This separate entrance is away from the Frauenklinik evacuation area."
+        }
+      }
+    }
+  ]
+}
