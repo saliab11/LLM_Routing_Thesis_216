@@ -2,7 +2,7 @@
 
 from collections import Counter
 from math import sqrt
-from statistics import mean, stdev
+from statistics import mean, variance
 
 
 def ratio(numerator, denominator):
@@ -44,6 +44,6 @@ def summarize(values):
     defined = [value for value in values if value is not None]
     return dict(
         count=len(defined), mean=mean(defined) if defined else None,
-        sample_sd=stdev(defined) if len(defined) > 1 else None,
+        sample_sd=sqrt(variance(defined)) if len(defined) > 1 else None,
         minimum=min(defined) if defined else None, maximum=max(defined) if defined else None,
     )
