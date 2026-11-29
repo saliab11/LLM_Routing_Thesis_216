@@ -40,6 +40,7 @@ The release also includes predictions from **35 fresh generation repeats**, eval
 | [`evaluate_repeats.py`](evaluate_repeats.py) | Recalculates the five settings’ original and fresh-repeat metrics on the 216 labels. Reports agreement with the original, means and sample standard deviations over the seven fresh repeats, and a separate rate-limit recovery comparison. |
 | [`metrics.py`](metrics.py) | Shared numerical and classification formulas. Also implements the descriptive mean and sample standard deviation calculations. |
 | [`data_io.py`](data_io.py) | Loads the frozen reference, graph and predictions. Checks scenario and edge coverage, score bounds, run IDs, and duplicate prediction keys before evaluation. |
+| [`analyze_demonstrations.py`](analyze_demonstrations.py) | Counts name-based functions and reports MiniLM similarity and category overlap by rank. Run `python analyze_demonstrations.py` to reproduce these counts from the archived source without executing the functions. |
 | [`.gitignore`](.gitignore) and [`.gitattributes`](.gitattributes) | Keep local output and credentials outside version control and normalize text line endings so CSVs can be compared byte for byte. |
 
 ### Frozen input and provenance files
